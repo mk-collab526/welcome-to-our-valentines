@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine Proposal 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Background image (soft + romantic) */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("vale pic.jpeg") no-repeat center center/cover;
+      filter: blur(7px) brightness(0.55);
+      z-index: -3;
+    }
+
+    /* Dark overlay for contrast */
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -2;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card */
+    .card {
+      width: 370px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 25px;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      color: white;
+      z-index: 2;
+    }
+
+    /* Photo inside card */
+    .card img {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: white;
+      color: hotpink;
+      font-weight: bold;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: crimson;
+      color: white;
+    }
+
+    /* Popup Love Letter */
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .popup-content {
+      background: white;
+      color: hotpink;
+      padding: 25px;
+      width: 85%;
+      max-width: 420px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,105,180,0.6);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from {transform: scale(0.7);}
+      to {transform: scale(1);}
+    }
+
+    .popup-content h2 {
+      margin-bottom: 10px;
+    }
+
+    .popup-content p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d1006f;
+    }
+
+    .closeBtn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: hotpink;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Music Button */
+    .music-control {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      border-radius: 50%;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: white;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music Toggle -->
+  <button class="music-control" onclick="toggleMusic()">🎵</button>
+
+  <!-- Valentine Card -->
+  <div class="card">
+    <img src="vale pic.jpeg" alt="Us 💖">
+
+    <h1>Will you be my Valentine, Varaidzo? 💘</h1>
+
+    <button class="btn" id="yesBtn">Yes ❤️</button>
+    <button class="btn" id="noBtn">No 😢</button>
+  </div>
+
+  <!-- Love Letter Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>My Love Letter 💌</h2>
+      <p>
+        Varaidzo, my love… ❤️<br><br>
+
+        Since <b>23 December 2024</b>, my heart has been filled with something
+        so beautiful — <b>you</b>.<br><br>
+
+        I am truly grateful for the journey we have walked together so far,
+        for every laugh, every moment, and every memory we’ve created.<br><br>
+
+        Thank you for loving me, for being my peace, my happiness, and my best
+        part of life.<br><br>
+
+        I promise I will continue loving you, choosing you, and appreciating
+        you more every single day. 💖<br><br>
+
+        Happy Valentine’s Day, my forever person. 🌹
+      </p>
+
+      <button class="closeBtn" onclick="closePopup()">Awww 💕</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const popup = document.getElementById("popup");
+    const music = document.getElementById("bgMusic");
+
+    let noClickCount = 0;
+
+    // YES click → show love letter + remove NO forever
+    yesBtn.addEventListener("click", () => {
+      popup.style.display = "flex";
+      noBtn.style.display = "none";
+    });
+
+    // NO button runs away when hovered 😭
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // NO click → super playful messages + gets smaller + disappears
+    noBtn.addEventListener("click", () => {
+      noClickCount++;
+
+      if (noClickCount === 1) {
+        noBtn.innerHTML = "Eiii Varaidzo 😳 are you sure?";
+        noBtn.style.transform = "scale(0.95)";
+      } 
+      else if (noClickCount === 2) {
+        noBtn.innerHTML = "Hmmm think again my love 😭";
+        noBtn.style.transform = "scale(0.85)";
+      } 
+      else if (noClickCount === 3) {
+        noBtn.innerHTML = "Baby don’t break my heart 🥺💔";
+        noBtn.style.transform = "scale(0.75)";
+      } 
+      else if (noClickCount === 4) {
+        noBtn.innerHTML = "Okay okay 😩 you win…";
+        noBtn.style.transform = "scale(0.65)";
+      }
+      else {
+        noBtn.style.display = "none";
+
+        // Final cute message
+        const msg = document.createElement("p");
+        msg.innerHTML = "😌💖 No was never a choice, only YES for us.";
+        msg.style.marginTop = "15px";
+        msg.style.fontWeight = "bold";
+        msg.style.fontSize = "16px";
+        msg.style.color = "white";
+        msg.style.textShadow = "0 0 8px rgba(0,0,0,0.6)";
+
+        document.querySelector(".card").appendChild(msg);
+      }
+    });
+
+    // Close popup
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    // Music toggle
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    // Floating hearts generator 💖
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
+
